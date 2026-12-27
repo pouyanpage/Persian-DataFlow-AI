@@ -56,6 +56,7 @@ if TYPE_CHECKING:
     from .refine.spelling_correction_refiner import SpellingCorrectionRefiner
     from .refine.stemming_lemmatization_refiner import StemmingLemmatizationRefiner
     from .refine.text_normalization_refiner import TextNormalizationRefiner
+    from .refine.persian_text_normalizer import PersianTextNormalizer
     
     # eval
     from .eval.ngram_sample_evaluator import NgramSampleEvaluator
