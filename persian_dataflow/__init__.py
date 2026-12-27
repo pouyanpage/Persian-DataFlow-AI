@@ -17,6 +17,7 @@ from .operators import (
     ModelPredictor,
     ModelEvaluator,
     NeuralModelTrainer,
+    NeuralModelPredictor,
 )
 
 from .pipelines import PersianPipeline
@@ -41,6 +42,7 @@ __all__ = [
     "ModelPredictor",
     "ModelEvaluator",
     "NeuralModelTrainer",
+    "NeuralModelPredictor",
     "CheckpointManager",
     "PersianPipeline",
 ]

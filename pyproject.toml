@@ -61,6 +61,13 @@ ml = [
 deep-learning = [
     "torch>=2.0"
 ]
+
+transformers = [
+    "torch>=2.0",
+    "transformers>=4.40",
+    "tokenizers>=0.19"
+]
+
 test = ["flask", "setuptools<=81.0.0", "rayorch>=0.1.1,<0.2; python_version >= '3.11'"] # https://setuptools.pypa.io/en/latest/pkg_resources.html & https://github.com/dgtlmoon/changedetection.io/pull/2424
 vllm =["vllm>=0.7.0,<=0.9.2", "numpy<2.0.0"]
 vllm07 = ["vllm<0.8", "numpy<2.0.0"]
