@@ -160,29 +160,33 @@ class OpNoPromptParam:
 @pytest.mark.parametrize("Cls", [OpFirst, OpMiddle, OpKWOnly, OpDefaultNone])
 @pytest.mark.parametrize("value", [APrompt(), BPrompt(), CustomDIY(), None])
 def test_allowed_values_positional_and_keyword(Cls, value):
-    # 先测位置参数（若签名允许）
-    sig = inspect.signature(Cls.__init__)
-    if "prompt_template" in sig.parameters:
-        p = list(sig.parameters).index("prompt_template")
-        # 根据 prompt_template 的位置构造实参
-        if Cls is OpFirst:
-            obj = Cls(value, 123) if value is not None else Cls(None, 123)
-        elif Cls is OpMiddle:
-            obj = Cls(999, value) if value is not None else Cls(999, None)
-        elif Cls is OpDefaultNone:
-            # OpDefaultNone: (x=0, y=1, prompt_template=None) —— 允许位置传参
-            obj = Cls(1, 2, value)
-        else:
-            obj = None  # OpKWOnly 不接受位置参数
 
-        if obj is not None:
-            assert getattr(obj, "prompt_template") is value
+    # Test positional arguments
+    if Cls is OpFirst:
+        obj = Cls(value, 123)
 
-    # 再测关键字参数（所有都支持）
-    obj2 = Cls(prompt_template=value) if value is not None else Cls(prompt_template=None)
-    assert getattr(obj2, "prompt_template") is value
+    elif Cls is OpMiddle:
+        obj = Cls(999, value)
 
-# ================== 非允许类型：位置 & 关键字都应抛错 ==================
+    elif Cls is OpDefaultNone:
+        obj = Cls(1, 2, value)
+
+    elif Cls is OpKWOnly:
+        obj = None
+
+    else:
+        raise AssertionError(f"Unexpected class: {Cls}")
+
+    if obj is not None:
+        assert obj.prompt_template is value
+
+    # Test keyword arguments
+    if Cls is OpMiddle:
+        obj2 = Cls(999, prompt_template=value)
+    else:
+        obj2 = Cls(prompt_template=value)
+
+    assert obj2.prompt_template is value
 
 @pytest.mark.parametrize("Cls, args_builder", [
     (OpFirst,      lambda bad: (bad, 0)),          # prompt_template 在首位
