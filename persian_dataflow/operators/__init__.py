@@ -16,8 +16,20 @@ from .quality import (
     DataQualityReport,
 )
 
+from .ml import (
+    ModelTrainer,
+    ModelPredictor,
+    ModelEvaluator,
+)
+
+from .deep_learning import (
+    NeuralModelTrainer,
+    NeuralModelPredictor,
+)
+
 __all__ = [
     "PersianTextNormalizer",
+    "NeuralModelPredictor",
     "PersianTextCleaner",
     "PersianTokenizer",
     "PersianStopWordsRemover",
@@ -28,10 +40,8 @@ __all__ = [
     "DuplicateDetector",
     "AnomalyDetector",
     "DataQualityReport",
+    "ModelTrainer",
+    "ModelPredictor",
+    "ModelEvaluator",
+    "NeuralModelTrainer",
 ]
-
-from .ml import (
-    ModelTrainer,
-    ModelPredictor,
-    ModelEvaluator,
-)

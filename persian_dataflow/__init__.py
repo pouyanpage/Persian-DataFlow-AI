@@ -13,9 +13,15 @@ from .operators import (
     DuplicateDetector,
     AnomalyDetector,
     DataQualityReport,
+    ModelTrainer,
+    ModelPredictor,
+    ModelEvaluator,
+    NeuralModelTrainer,
 )
 
 from .pipelines import PersianPipeline
+
+from .deep_learning import CheckpointManager
 
 __all__ = [
     "OPERATOR_REGISTRY",
@@ -31,5 +37,10 @@ __all__ = [
     "DuplicateDetector",
     "AnomalyDetector",
     "DataQualityReport",
+    "ModelTrainer",
+    "ModelPredictor",
+    "ModelEvaluator",
+    "NeuralModelTrainer",
+    "CheckpointManager",
     "PersianPipeline",
 ]
