@@ -1,4 +1,4 @@
-**/__pycache__
+﻿**/__pycache__
 **/__pycache__/
 **/.ipynb_checkpoints/
 *.egg
@@ -39,3 +39,10 @@ downloaded_databases_vec/
 
 test25*
 df_test/*
+# Persian DataFlow local files
+.venv/
+.pytest_cache/
+__pycache__/
+/data/
+outputs/
+
