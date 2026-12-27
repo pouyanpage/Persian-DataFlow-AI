@@ -485,6 +485,7 @@ class FileStorage(DataFlowStorage):
         file_name_prefix:str="dataflow_cache_step",
         cache_type:Literal["json", "jsonl", "csv", "parquet", "pickle", "xlsx"] = "jsonl",
         jsonl_read_policy: JSONLReadPolicy | None = None,
+        trust_remote_code: bool = False,
     ):
         """
         Initialize a FileStorage.
@@ -546,6 +547,7 @@ class FileStorage(DataFlowStorage):
         self.operator_step = -1
         self.logger = get_logger()
         self.jsonl_read_policy = jsonl_read_policy
+        self.trust_remote_code = trust_remote_code
         if jsonl_read_policy is not None:
             jsonl_read_policy.bind(self)
 
@@ -658,7 +660,18 @@ class FileStorage(DataFlowStorage):
                 _, dataset_name, *split_parts = source.split(":")
                 split = split_parts[0] if split_parts else "train"
 
-                dataset = MsDataset.load(dataset_name, split=split)
+                if self.trust_remote_code:
+                    dataset = MsDataset.load(
+                        dataset_name,
+                        split=split,
+                        trust_remote_code=True,
+                    )
+                else:
+                    dataset = MsDataset.load(
+                        dataset_name,
+                        split=split,
+                    )
+
                 dataframe = pd.DataFrame(dataset)
                 return self._convert_output(dataframe, output_type)
                             
@@ -982,8 +995,16 @@ class BatchedFileStorage(FileStorage):
         file_name_prefix:str="dataflow_cache_step",
         cache_type:Literal["jsonl", "csv"] = "jsonl",
         jsonl_read_policy: JSONLReadPolicy | None = None,
+        trust_remote_code: bool = False,
     ):
-        super().__init__(first_entry_file_name, cache_path, file_name_prefix, cache_type, jsonl_read_policy)
+        super().__init__(
+            first_entry_file_name,
+            cache_path,
+            file_name_prefix,
+            cache_type,
+            jsonl_read_policy,
+            trust_remote_code,
+        )
         self.batch_size = None
         self.batch_step = 0
         self._dataframe_buffer = {}
@@ -1131,8 +1152,16 @@ class StreamBatchedFileStorage(BatchedFileStorage):
         file_name_prefix:str="dataflow_cache_step",
         cache_type:Literal["jsonl", "csv"] = "jsonl",
         jsonl_read_policy: JSONLReadPolicy | None = None,
+        trust_remote_code: bool = False,
     ):
-        super().__init__(first_entry_file_name, cache_path, file_name_prefix, cache_type, jsonl_read_policy)
+        super().__init__(
+            first_entry_file_name,
+            cache_path,
+            file_name_prefix,
+            cache_type,
+            jsonl_read_policy,
+            trust_remote_code,
+        )
     
     def get_keys_from_dataframe(self) -> list[str]:
         if self._dataframe_buffer.get(self.operator_step) is not None:
