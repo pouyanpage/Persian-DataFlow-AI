@@ -29,3 +29,9 @@ __all__ = [
     "AnomalyDetector",
     "DataQualityReport",
 ]
+
+from .ml import (
+    ModelTrainer,
+    ModelPredictor,
+    ModelEvaluator,
+)

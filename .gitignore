@@ -46,3 +46,5 @@ __pycache__/
 /data/
 outputs/
 
+# ML local artifacts
+/test_models/
