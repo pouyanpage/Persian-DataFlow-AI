@@ -529,6 +529,25 @@ def test_invalid_model_output(
     with pytest.raises(ValueError, match="logits"):
         classifier.run(storage)
 
+def test_model_logits_class_count_mismatch(
+    input_dataframe,
+    fake_manager,
+):
+    # The model returns 2 logits but claims to have 3 labels.
+    fake_manager.model.config.num_labels = 3
+
+    storage = MemoryStorage(input_dataframe)
+    classifier = make_classifier()
+
+    with pytest.raises(
+        ValueError,
+        match="does not match model.config.num_labels",
+    ):
+        classifier.run(storage)
+
+    assert storage.output is None
+    assert classifier.last_report is None
+
 
 def test_non_finite_logits(
     input_dataframe,

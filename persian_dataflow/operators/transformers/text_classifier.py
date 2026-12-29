@@ -228,6 +228,7 @@ class TransformerTextClassifier(OperatorABC):
 
         predictions = []
         probability_rows = []
+        output_class_count = None
 
         model.eval()
 
@@ -274,6 +275,39 @@ class TransformerTextClassifier(OperatorABC):
                         "with shape (batch_size, number_of_classes >= 2)."
                     )
 
+                # Validate output class count.
+                current_class_count = logits.shape[1]
+
+                if output_class_count is None:
+                    output_class_count = current_class_count
+                elif current_class_count != output_class_count:
+                    raise ValueError(
+                        "Classification model returned inconsistent "
+                        "numbers of classes across batches."
+                    )
+
+                # Validate model configuration.
+                config_classes = getattr(
+                    model.config,
+                    "num_labels",
+                    None,
+                )
+
+                if (
+                    isinstance(config_classes, bool)
+                    or not isinstance(config_classes, int)
+                    or config_classes < 2
+                ):
+                    raise ValueError(
+                        "Model configuration does not contain a valid num_labels."
+                    )
+
+                if current_class_count != config_classes:
+                    raise ValueError(
+                        "Model logits class count does not match "
+                        "model.config.num_labels."
+                    )
+
                 if not torch.isfinite(logits).all():
                     raise ValueError(
                         "Model produced non-finite logits."
@@ -295,21 +329,12 @@ class TransformerTextClassifier(OperatorABC):
                         probabilities.cpu().tolist()
                     )
 
-        number_of_classes = len(probability_rows[0]) if probability_rows else None
+        if output_class_count is None:
+            raise ValueError(
+                "Classification did not produce any model outputs."
+            )
 
-        if number_of_classes is None:
-            config_classes = getattr(model.config, "num_labels", None)
-
-            if (
-                isinstance(config_classes, bool)
-                or not isinstance(config_classes, int)
-                or config_classes < 2
-            ):
-                raise ValueError(
-                    "Model configuration does not contain a valid num_labels."
-                )
-
-            number_of_classes = config_classes
+        number_of_classes = output_class_count
 
         labels = self._extract_labels(
             model,
