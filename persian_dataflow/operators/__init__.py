@@ -27,9 +27,12 @@ from .deep_learning import (
     NeuralModelPredictor,
 )
 
+from .llm import LLMTextGenerator
+
+from .embeddings import TextEmbedding, SemanticSearch
+
 __all__ = [
     "PersianTextNormalizer",
-    "NeuralModelPredictor",
     "PersianTextCleaner",
     "PersianTokenizer",
     "PersianStopWordsRemover",
@@ -44,4 +47,8 @@ __all__ = [
     "ModelPredictor",
     "ModelEvaluator",
     "NeuralModelTrainer",
+    "NeuralModelPredictor",
+    "LLMTextGenerator",
+    "TextEmbedding",
+    "SemanticSearch",
 ]

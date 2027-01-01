@@ -48,3 +48,13 @@ outputs/
 
 # ML local artifacts
 /test_models/
+
+# Local AI model weights
+models/yalda-embedding/model.safetensors
+
+# Local Ollama configuration
+Modelfile
+
+# Generated test vector databases
+test_vector_db_integration/
+test_vector_retriever_db/

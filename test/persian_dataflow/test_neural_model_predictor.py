@@ -329,7 +329,7 @@ def test_last_report(
 
     storage = MemoryStorage(input_dataframe)
 
-    predictor = make_predictor(checkpoint_setup)
+    predictor = make_predictor(checkpoint_setup, device="cpu")
 
     predictor.run(storage)
 
